@@ -699,15 +699,19 @@ app.delete('/api/leads/clear-all', (_req, res) => {
   res.json({ deleted: info.changes });
 });
 
-// Serve static Vite build in production
+// Serve static Vite build in production (non-Vercel)
 const distDir = path.resolve(process.cwd(), 'dist');
-if (process.env.NODE_ENV === 'production' && fs.existsSync(distDir)) {
+if (!process.env.VERCEL && process.env.NODE_ENV === 'production' && fs.existsSync(distDir)) {
   app.use(express.static(distDir));
   app.get('*', (_req, res) => {
     res.sendFile(path.join(distDir, 'index.html'));
   });
 }
 
-app.listen(PORT, () => {
-  console.log(`LeadGenerator AI server listening on http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`LeadGenerator AI server listening on http://localhost:${PORT}`);
+  });
+}
+
+export default app;

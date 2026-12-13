@@ -1,9 +1,13 @@
 import { DatabaseSync } from 'node:sqlite';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 
-const dbPath = process.env.DATABASE_PATH || path.resolve(process.cwd(), 'data', 'leads.db');
+const defaultDbPath = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'leads.db')
+  : path.resolve(process.cwd(), 'data', 'leads.db');
+const dbPath = process.env.DATABASE_PATH || defaultDbPath;
 fs.mkdirSync(path.dirname(dbPath), { recursive: true });
 
 const rawDb = new DatabaseSync(dbPath);
