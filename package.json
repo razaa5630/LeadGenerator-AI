@@ -6,7 +6,7 @@
   "description": "LeadGenerator AI — Autonomous Micro-Business Lead Scraping & AI Pitching Engine",
   "scripts": {
     "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\"",
-    "dev:server": "node --watch server/index.js",
+    "dev:server": "node --watch-path=server server/index.js",
     "dev:client": "vite",
     "build": "vite build",
     "preview": "vite preview",

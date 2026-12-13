@@ -41,6 +41,11 @@ async function request(path, options = {}) {
     if (unauthorizedHandler) unauthorizedHandler();
   }
   if (!res.ok) {
+    if (res.status === 404 && !data.error) {
+      throw new Error(
+        'API endpoint not found (404). Make sure the backend server is running (npm run dev).'
+      );
+    }
     throw new Error(data.error || `Request failed (${res.status})`);
   }
   return data;
